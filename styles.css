@@ -1,0 +1,191 @@
+/* Spelling Bee Solver: only what's particular to this app.
+   The frame, controls and colors come from Playset (playset.css). */
+
+.lead {
+  margin-bottom: var(--ps-space-4);
+}
+
+/* ---------- the hive ----------
+   Seven flat-topped hexagons: the center one, then the six around it,
+   clockwise from the top. Each is a text box cut to shape. */
+
+.hive {
+  --w: 72px;
+  --h: 62px;
+  height: 194px;
+  margin: 0 auto var(--ps-space-4);
+  position: relative;
+  width: 187px;
+}
+
+.cell {
+  background: var(--ps-surface-3);
+  border: 0;
+  border-radius: 0;
+  caret-color: transparent;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  color: var(--ps-ink);
+  font-family: var(--ps-font);
+  font-size: 28px;
+  font-weight: var(--ps-weight-bold);
+  height: var(--h);
+  left: var(--x);
+  padding: 0;
+  position: absolute;
+  text-align: center;
+  text-transform: uppercase;
+  top: var(--y);
+  touch-action: manipulation;
+  transition: background-color 0.12s;
+  width: var(--w);
+}
+
+.cell:nth-child(1) { --x: 57.5px; --y: 66px; }
+.cell:nth-child(2) { --x: 57.5px; --y: 0; }
+.cell:nth-child(3) { --x: 115px; --y: 33px; }
+.cell:nth-child(4) { --x: 115px; --y: 99px; }
+.cell:nth-child(5) { --x: 57.5px; --y: 132px; }
+.cell:nth-child(6) { --x: 0; --y: 99px; }
+.cell:nth-child(7) { --x: 0; --y: 33px; }
+
+/* The center letter is gold, as in the game; the dark letter on it is the same in both themes. */
+.cell.is-center {
+  background: var(--ps-piece-yellow);
+  color: #3a2f0b;
+}
+
+/* The hexagon cuts off any outline, so focus shows as a fill. */
+.cell:focus,
+.cell:focus-visible {
+  background: var(--ps-accent-soft);
+  box-shadow: none;
+  color: var(--ps-accent-ink);
+  outline: none;
+}
+
+.cell.is-error,
+.cell.is-error:focus {
+  background: var(--ps-danger-soft);
+  color: var(--ps-danger);
+}
+
+.tools {
+  display: flex;
+  gap: var(--ps-space-2);
+  justify-content: center;
+}
+
+.tip {
+  margin-top: var(--ps-space-3);
+  text-align: center;
+}
+
+/* ---------- the answers ---------- */
+
+.results { margin-top: var(--ps-space-5); }
+
+.waiting {
+  color: var(--ps-muted);
+  margin: 0;
+  text-align: center;
+}
+
+.views { margin-bottom: var(--ps-space-3); }
+
+.found-head {
+  align-items: center;
+  display: flex;
+  gap: var(--ps-space-3);
+  justify-content: space-between;
+}
+
+.total { margin: 0; }
+
+.words.ps-results {
+  max-height: none;
+  overflow: visible;
+}
+
+.words .word {
+  flex: 1;
+  font-size: var(--ps-text-lg);
+  font-weight: var(--ps-weight-bold);
+  letter-spacing: 0.04em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.words > li.is-found .word {
+  color: var(--ps-faint);
+  text-decoration: line-through;
+}
+
+.rare .ps-results--columns {
+  max-height: none;
+  overflow: visible;
+}
+
+.rare .is-pangram { font-weight: var(--ps-weight-bold); }
+
+/* ---------- the hints ---------- */
+
+.hints textarea { width: 100%; }
+
+.grid-wrap { overflow-x: auto; }
+
+.counts { table-layout: fixed; }
+
+.counts th,
+.counts td {
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.counts tfoot :is(th, td) {
+  border-top: 1px solid var(--ps-line-strong);
+  font-weight: var(--ps-weight-bold);
+}
+
+.counts .ps-num { text-align: right; }
+
+.counts tbody th {
+  color: var(--ps-ink);
+  font-size: var(--ps-text-md);
+  font-weight: var(--ps-weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Row headers keep the table's column-header look, and the last letter its line. */
+.counts tfoot th {
+  color: var(--ps-muted);
+  font-size: var(--ps-text-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.counts tbody tr:last-child th { border-bottom: 1px solid var(--ps-line); }
+
+.counts td:last-child,
+.counts th:last-child { font-weight: var(--ps-weight-bold); }
+
+.pairs-title { margin-top: var(--ps-space-4); }
+
+.pairs {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--ps-font-mono);
+  gap: var(--ps-space-1) var(--ps-space-3);
+  margin: 0;
+}
+
+.pairs > span { white-space: nowrap; }
+
+@media (min-width: 960px) {
+  .results { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell { transition: none; }
+}
