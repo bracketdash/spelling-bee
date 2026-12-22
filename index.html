@@ -68,8 +68,8 @@
                     <option value="length">Longest first</option>
                   </select>
                 </div>
-                <ol class="ps-results words" id="words"></ol>
-                <details class="ps-details rare" id="rare">
+                <ol class="ps-results words" aria-live="off" id="words"></ol>
+                <details class="ps-details rare" aria-live="off" id="rare">
                   <summary id="rare-title"></summary>
                   <p class="ps-hint">The game leaves out rare words, so these may not count.</p>
                   <ul class="ps-results ps-results--columns" id="rare-words"></ul>
@@ -83,11 +83,11 @@
                   <span class="ps-hint" id="found-hint">They come off the counts below.</span>
                 </div>
                 <p class="ps-status is-quiet" id="left"></p>
-                <div class="grid-wrap">
+                <div class="grid-wrap" aria-live="off">
                   <table class="ps-table counts" id="grid"></table>
                 </div>
                 <p class="ps-label pairs-title">Two-letter starts</p>
-                <p class="pairs" id="pairs"></p>
+                <p class="pairs" aria-live="off" id="pairs"></p>
               </div>
             </div>
           </section>

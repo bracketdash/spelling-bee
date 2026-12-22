@@ -83,7 +83,9 @@
     // or typing fast) runs on into the next cells.
     if (letters.length > 1) {
       const old = state.cells[i];
-      const typed = old && letters[0] === old ? letters.slice(1) : letters;
+      // The old letter may still be there, before or after the new one.
+      const typed = old && letters[0] === old ? letters.slice(1)
+        : old && letters.length === 2 && letters[1] === old ? letters.slice(0, 1) : letters;
       focusCell(fill(i, typed));
       return;
     }
