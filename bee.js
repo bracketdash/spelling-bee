@@ -7,6 +7,8 @@
   "use strict";
 
   const Words = root.AnnaGram || require("anna-gram");
+  // Swearing and slurs, which the page never brings up by itself. (A browser may hold an AnnaGram from before isRude.)
+  const isRude = Words.isRude || (() => false);
   const Random = (root.Playset && root.Playset.random) || require("playset/utils").random;
 
   const SIZE = 7;
@@ -31,13 +33,13 @@
 
   /* ---------- the dictionary ----------
      ENABLE (no names, no hyphens) is the list of possible words. The game
-     itself leaves out rare and obscure ones, so each word is also marked
+     itself leaves out rude ones, and so does this. It leaves out obscure ones too, so each word is also marked
      common when it's among the 46,000 most used words. */
   let dict = null;
   function dictionary() {
     if (dict) return dict;
     const common = new Set(Words.list("common"));
-    const words = Words.list("enable").filter((w) => w.length >= MIN && maskSize(mask(w)) <= SIZE);
+    const words = Words.list("enable").filter((w) => w.length >= MIN && maskSize(mask(w)) <= SIZE && !isRude(w));
     dict = {
       words,
       masks: Int32Array.from(words, mask),

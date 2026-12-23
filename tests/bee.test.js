@@ -6,7 +6,7 @@ const Random = require("playset/utils").random;
 
 const { check, eq, section, done } = require("./check.js").suite();
 
-const ENABLE = W.list("enable");
+const ENABLE = W.list("enable").filter((w) => !W.isRude(w)); // the game takes no rude words
 const COMMON = new Set(W.list("common"));
 
 /** The game's rules, written out plainly: 4 letters or more, only the hive's letters, and the center one. */
@@ -82,6 +82,10 @@ section("random puzzles", () => {
     last = letters;
   }
   eq("the same seed, the same puzzle", B.randomPuzzle(Random.seeded(3)), B.randomPuzzle(Random.seeded(3)));
+});
+
+section("rude words", () => {
+  eq("never an answer", ["tihsaln", "ithsaeb", "cknoups"].flatMap((l) => B.solve(l)).map((a) => a.word).filter(W.isRude), []);
 });
 
 section("saves", () => {

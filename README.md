@@ -13,7 +13,7 @@ Finds every answer to a Spelling Bee puzzle, the pangrams and the points, or jus
 
 An answer has 4 letters or more, uses only the hive's letters (each as often as you like), and always uses the center one. A 4-letter word scores 1 point; longer words score 1 point a letter, and a pangram scores 7 more.
 
-Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with AnnaGram. The real game leaves out obscure words, so the app lists only the common ones (those among the 46,000 most used words) as answers, and tucks the rest under "rarer words": they may or may not count.
+Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with AnnaGram. The real game leaves out obscure words, so the app lists only the common ones (those among the 46,000 most used words) as answers, and tucks the rest under "rarer words": they may or may not count. Rude words are left out, as they are in the game.
 
 ## How it works
 
