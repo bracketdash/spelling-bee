@@ -13,7 +13,7 @@ Finds every answer to a Spelling Bee puzzle, the pangrams and the points, or jus
 
 An answer has 4 letters or more, uses only the hive's letters (each as often as you like), and always uses the center one. A 4-letter word scores 1 point; longer words score 1 point a letter, and a pangram scores 7 more.
 
-Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with Playset's words plugin. The real game leaves out obscure words, so the app lists only the common ones (those among the 46,000 most used words) as answers, and tucks the rest under "rarer words": they may or may not count.
+Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with AnnaGram. The real game leaves out obscure words, so the app lists only the common ones (those among the 46,000 most used words) as answers, and tucks the rest under "rarer words": they may or may not count.
 
 ## How it works
 
@@ -21,6 +21,6 @@ Each word in the list is turned into a set of letters once, stored as a number w
 
 ## Built with
 
-[Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the hive and shuffles the letters for a random puzzle, and its words plugin brings the ENABLE list and the `common` list of the most used words. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `bee.js` (the rules, the search and the hints) and `styles.css`. Open `index.html` straight from disk, or see it live.
+[Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the hive and shuffles the letters for a random puzzle, and [AnnaGram](https://bracketdash.github.io/anna-gram/), a word library that plugs into Playset, brings the ENABLE list and the `common` list of the most used words. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `bee.js` (the rules, the search and the hints) and `styles.css`. Open `index.html` straight from disk, or see it live.
 
 Tests: `npm install`, then `npm test`. `tests/bee.test.js` checks the answers against the rules written out plainly over the whole word list, the points, the hints grid with words found, and random puzzles.

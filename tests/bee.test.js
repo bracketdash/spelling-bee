@@ -1,7 +1,7 @@
 // Spelling Bee Solver checks. Run with: npm test, or node tests/bee.test.js
 "use strict";
 const B = require("../bee.js");
-const W = require("playset-words");
+const W = require("anna-gram");
 const Random = require("playset/utils").random;
 
 const { check, eq, section, done } = require("./check.js").suite();

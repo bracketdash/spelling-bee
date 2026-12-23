@@ -6,20 +6,13 @@
 (function (root) {
   "use strict";
 
-  const Words = (root.Playset && root.Playset.words) || require("playset-words");
+  const Words = (root.Playset && root.Playset.words) || require("anna-gram");
   const Random = (root.Playset && root.Playset.random) || require("playset/utils").random;
 
   const SIZE = 7;
   const MIN = 4;
-  const A = 97; // "a"
 
-  /** A bit for each letter a word uses: a is 1, b is 2, c is 4 and so on. */
-  function mask(word) {
-    let m = 0;
-    for (let i = 0; i < word.length; i++) m |= 1 << (word.charCodeAt(i) - A);
-    return m;
-  }
-  const bits = (m) => { let n = 0; for (; m; m &= m - 1) n++; return n; };
+  const { mask, maskSize } = Words; // a bit for each letter a word uses, and how many there are
 
   /** The letters a typed text gives: lowercase a to z only, at most seven. Repeats are kept, so the page can point them out. */
   function cleanLetters(text) {
@@ -44,7 +37,7 @@
   function dictionary() {
     if (dict) return dict;
     const common = new Set(Words.list("common"));
-    const words = Words.list("enable").filter((w) => w.length >= MIN && bits(mask(w)) <= SIZE);
+    const words = Words.list("enable").filter((w) => w.length >= MIN && maskSize(mask(w)) <= SIZE);
     dict = {
       words,
       masks: Int32Array.from(words, mask),
@@ -123,7 +116,7 @@
     const { words, masks, common } = dictionary();
     const seeds = [];
     for (let i = 0; i < words.length; i++) {
-      if (common[i] && bits(masks[i]) === SIZE && !words[i].includes("s")) seeds.push(i);
+      if (common[i] && maskSize(masks[i]) === SIZE && !words[i].includes("s")) seeds.push(i);
     }
     for (let tries = 0; tries < 200; tries++) {
       const seed = words[Random.another(seeds, -1, rng)];
