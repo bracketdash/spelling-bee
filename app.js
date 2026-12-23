@@ -202,7 +202,7 @@
       ? "You found them all!"
       : `${plural(h.words, "word")} and ${plural(h.points, "point")} left` +
         (h.pangrams ? `, with ${plural(h.pangrams, "pangram")}` + (h.perfect ? ` (${h.perfect} perfect)` : "") : "");
-    const head = `<thead><tr><th scope="col"></th>${h.lengths.map((n) => `<th scope="col" class="ps-num">${n}</th>`).join("")}<th scope="col" class="ps-num">Σ</th></tr></thead>`;
+    const head = `<thead><tr><td></td>${h.lengths.map((n) => `<th scope="col" class="ps-num">${n}</th>`).join("")}<th scope="col" class="ps-num">Σ</th></tr></thead>`;
     const rows = h.firsts.map((f) => {
       const counts = h.lengths.map((n) => h.grid[f][n]);
       const sum = counts.reduce((s, n) => s + n, 0);
