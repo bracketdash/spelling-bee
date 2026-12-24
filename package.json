@@ -3,7 +3,8 @@
   "private": true,
   "description": "Type in the seven letters of a Spelling Bee puzzle to see every answer, the pangrams and the points, or just the hints grid.",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "stamp": "node tools/stamp.js"
   },
   "devDependencies": {
     "playset": "^1.1.2",
