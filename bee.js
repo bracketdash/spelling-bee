@@ -50,7 +50,7 @@
 
   /**
    * Every answer for `letters` (seven different letters, the center first):
-   * [{ word, points, pangram, common }], longest and best first.
+   * [{ word, points, pangram, common }], most points first, then A to Z.
    */
   function solve(letters) {
     letters = cleanLetters(letters);
